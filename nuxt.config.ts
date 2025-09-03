@@ -55,6 +55,19 @@ export default defineNuxtConfig({
 
       // Script Tags
       script: [
+        // Google Analytics: Global Site Tag (gtag.js)
+        {
+          async: true,
+          src: 'https://www.googletagmanager.com/gtag/js?id=G-P9G195N58L',
+        },
+        {
+          innerHTML: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-P9G195N58L');
+          `,
+        },
         { src: 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', body: true },
       ]
     }
